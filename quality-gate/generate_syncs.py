@@ -75,6 +75,24 @@ class GeneratedSync:
     #   rendered into the generated `.sync.md` so the author need not add them.
 
 
+def edge_identity(g: GeneratedSync) -> tuple:
+    """Stable identity for deduplicating derived syncs.
+
+    Route/method scope is part of the identity. Two chains that share the same
+    trigger completion and target action (e.g. register and resend) are two
+    distinct carriers, not one edge: each is pinned to its own flow root and
+    must keep its own `For<Route>` name. Omitting scope here silently drops the
+    second carrier (experiment: multi-chain Stage 03 resend pack).
+    """
+    scope = (g.flow_route or g.route or "",
+             g.flow_method or g.method or "")
+    if g.is_join:
+        return ("join", scope, tuple(g.conjuncts),
+                g.target_concept, g.target_action)
+    return ("single", scope, g.trigger_concept, g.trigger_action,
+            g.trigger_outcome_raw, g.target_concept, g.target_action)
+
+
 def completion_token(outcome_base: str) -> str:
     """Map an outcome token to its PascalCase sync-name completion."""
     if not outcome_base:
@@ -404,14 +422,9 @@ def derive_syncs_for_feature(feature_root: str) -> Tuple[List[GeneratedSync], Li
     # A sync is defined once, not once per scenario that traverses it. Dedup by
     # EDGE IDENTITY, not by name: grammar-v3 names are concept-free, so two
     # distinct edges may share a short name until escalation (below), and name
-    # dedup would wrongly collapse them.
-    def _edge_id(g: GeneratedSync):
-        if g.is_join:
-            return ("join", tuple(g.conjuncts),
-                    g.target_concept, g.target_action)
-        return ("single", g.trigger_concept, g.trigger_action,
-                g.trigger_outcome_raw, g.target_concept, g.target_action)
-
+    # dedup would wrongly collapse them. Route/method scope is part of the
+    # identity — two chains sharing an action edge but pinned to different flow
+    # roots are two carriers, not one.
     # The flow pin: every non-bootstrap rule names its flow root last, with the
     # route matcher, so two use cases sharing a completion cannot fire each
     # other's rules. See maintenance/sync-flow-pinning.md.
@@ -443,7 +456,7 @@ def derive_syncs_for_feature(feature_root: str) -> Tuple[List[GeneratedSync], Li
     seen: Dict[tuple, GeneratedSync] = {}
     unique: List[GeneratedSync] = []
     for g in syncs:
-        key = _edge_id(g)
+        key = edge_identity(g)
         if key not in seen:
             seen[key] = g
             unique.append(g)

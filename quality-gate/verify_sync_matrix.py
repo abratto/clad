@@ -84,7 +84,14 @@ def _action_norm(cell):
 
 
 def _chain_rows(chain_dir):
-    """`{row_id: (when_action_norm, then_action_norm)}` across chain tables.
+    """`{scenario: {row_id: (when_action_norm, then_action_norm)}}`.
+
+    Per-scenario chains legitimately restart at row 1 with different content
+    (register row 6 and verify row 6 are not the same transition). Keeping one
+    flat `{row_id: ...}` map lets the later file overwrite the earlier one and
+    produces false matrix failures. A sync resolves its rows against the chain
+    named by its `Cites` scenario; a unique cross-scenario match is the
+    backwards-compatible fallback.
 
     Row IDs are read from the raw `#` column so a lettered id (`3b`, `4a`) is
     captured — `parse_chain_table` only keeps numeric rows."""
@@ -93,10 +100,12 @@ def _chain_rows(chain_dir):
         return rows
     for name in sorted(os.listdir(chain_dir)):
         # Include the consolidated `-all-scenarios-chain.md` too: sync matrices
-        # cite its lettered row ids (`3b`, `4a`), which the per-scenario chains
-        # (numeric only) do not carry.
+        # may cite its lettered row ids (`3b`, `4a`), which the per-scenario
+        # chains (numeric only) do not carry.
         if not name.endswith("-chain.md"):
             continue
+        scenario = name[:-len("-chain.md")]
+        scenario_rows = {}
         with open(os.path.join(chain_dir, name), encoding="utf-8") as fh:
             lines = fh.read().split("\n")
         header, data = None, []
@@ -120,9 +129,38 @@ def _chain_rows(chain_dir):
                 continue
             rid = row[ni].strip("`").strip()
             if rid:
-                rows[rid] = (_action_norm(row[wi]), _action_norm(row[ti]))
+                scenario_rows[rid] = (_action_norm(row[wi]), _action_norm(row[ti]))
+        if scenario_rows:
+            rows[scenario] = scenario_rows
     return rows
 
+
+def _sync_scenario(text):
+    """The scenario named in a sync's `Cites` section, or ''.
+
+    Generated and hand-authored syncs cite `scenario "<name>"`; the name is the
+    chain file stem (e.g. `register-account` for `register-account-chain.md`)."""
+    match = re.search(r'scenario\s+"([^"]+)"', text)
+    return match.group(1).strip() if match else ""
+
+
+def _resolve_row(chain, scenario, rid):
+    """Resolve a matrix row id to `(when_norm, then_norm)`.
+
+    Prefer the cited scenario. Fall back to a unique cross-scenario match so
+    older syncs without a `Cites` scenario still work; an ambiguous id resolves
+    to None instead of guessing.
+    """
+    if not rid:
+        return None
+    if scenario and scenario in chain and rid in chain[scenario]:
+        return chain[scenario][rid]
+    matches = [rows[rid] for rows in chain.values() if rid in rows]
+    unique = []
+    for value in matches:
+        if value not in unique:
+            unique.append(value)
+    return unique[0] if len(unique) == 1 else None
 
 def check_sync_matrix(sync_dir, chain_dir=None):
     """Return a list of (filename, message) failures."""
@@ -201,21 +239,26 @@ def check_sync_matrix(sync_dir, chain_dir=None):
 
             if not chain:
                 continue
-            # Cross-reference the row IDs and signatures against the chain table.
+            scenario = _sync_scenario(content)
+            where = f"cited scenario `{scenario}`" if scenario else "the chain table"
+            # Cross-reference the row IDs and signatures against the chain table
+            # that the sync cites (per-scenario chains restart at row 1).
             for label, rid in (("source", source_row), ("target", target_row)):
-                if rid and rid not in chain:
+                if rid and _resolve_row(chain, scenario, rid) is None:
                     failures.append((fname, f"{label} row `{rid}` does not exist in "
-                                            f"the chain table"))
+                                            f"{where}"))
             # A sync is triggered by the source row's `then` completion and
             # performs the target row's `then` action.
-            if source_row in chain:
-                want = chain[source_row][1]
+            source = _resolve_row(chain, scenario, source_row)
+            if source is not None:
+                want = source[1]
                 if want and want not in _norm(when_sig):
                     failures.append(
                         (fname, f"`when` signature does not name chain row "
                                 f"{source_row}'s `then` action ({want})"))
-            if target_row in chain:
-                want = chain[target_row][1]
+            target = _resolve_row(chain, scenario, target_row)
+            if target is not None:
+                want = target[1]
                 if want and want not in _norm(then_sig):
                     failures.append(
                         (fname, f"`then` signature does not name chain row "
