@@ -240,13 +240,13 @@ def check_sync_matrix(sync_dir, chain_dir=None):
             if not chain:
                 continue
             scenario = _sync_scenario(content)
-            where = f"cited scenario `{scenario}`" if scenario else "the chain table"
             # Cross-reference the row IDs and signatures against the chain table
             # that the sync cites (per-scenario chains restart at row 1).
             for label, rid in (("source", source_row), ("target", target_row)):
                 if rid and _resolve_row(chain, scenario, rid) is None:
+                    suffix = f" (cited scenario `{scenario}`)" if scenario else ""
                     failures.append((fname, f"{label} row `{rid}` does not exist in "
-                                            f"{where}"))
+                                            f"the chain table{suffix}"))
             # A sync is triggered by the source row's `then` completion and
             # performs the target row's `then` action.
             source = _resolve_row(chain, scenario, source_row)
