@@ -6,6 +6,10 @@ Naming: name the capability (gerund/noun phrase — `Authentication`,
 `Posting`), never the entity noun the set ranges over (`User`, `Post`).
 State: subject is the *individual* (an identifier type, `UserId`), the
 concept owns the *set*. See CONCEPTS.md §"State over a set, not fields of an object".
+Optional `entity <Name>` names the individual's entity type when it differs
+from the identifier type (e.g. `entity Account` with `AccountId` state
+subjects). It lets Stage 03b model `object-type Account identified-by AccountId`
+while the concept state stays identifier-subjected.
 
 Actions: OUTCOME ALIGNMENT — every outcome name must match the approved
 01b chain-table Outcome column verbatim. Never invent an outcome here;
@@ -20,6 +24,7 @@ always knows which copy is authoritative. Do not edit provenance by hand in
 the corpus — promotion writes it. -->
 
 concept <ConceptName> [<TypeParams>]
+entity <EntityName>   <!-- optional: the individual's entity name when it differs from the identifier type -->
 introduced-by <UC-XX-slug>
 purpose
     <one-line capability statement>

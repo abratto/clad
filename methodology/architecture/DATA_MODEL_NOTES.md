@@ -152,6 +152,12 @@ independent <ObjectType>
 
 - `object-type` declares an entity type and its reference scheme (the fact
   that identifies it). A value type is never declared as an object type.
+  A concept header may declare `entity <Name>` (e.g. `entity Account`); the
+  data-model generator then emits `object-type Account identified-by AccountId`
+  and facts over `Account`, while the concept `## State` remains
+  identifier-subjected (`AccountId`). Without that directive, an
+  identifier-named entity is used (legal, but it conflates the entity with its
+  reference scheme).
   `<IdType>` is either the value type of the entity's identifying fact (e.g.
   `AccountId`, `SessionId`), an identifier type's own name (an entity whose name
   ends in `Id` is identified by itself), or the entity's intrinsic **`<Entity>.id`

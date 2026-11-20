@@ -364,6 +364,7 @@ class ConceptSpec:
     state_lines: List[str]
     actions: List[ActionSignature]
     operational_principle: str = ""
+    entity: str = ""
 
 
 def parse_concept(path: str) -> ConceptSpec:
@@ -381,10 +382,16 @@ def parse_concept_text(text: str, name: str = "") -> ConceptSpec:
     """Parse a concept spec already in memory (e.g. a committed baseline)."""
     actions: List[ActionSignature] = []
     state_lines: List[str] = []
+    entity = ""
     in_state = False
     fence_depth = 0
     for line in text.split("\n"):
         stripped = line.strip()
+        if not in_state:
+            entity_match = re.match(r"^entity\s+([A-Za-z_]\w*)\s*$", stripped)
+            if entity_match:
+                entity = entity_match.group(1)
+                continue
         if in_state:
             if stripped.startswith("```"):
                 fence_depth += 1
@@ -410,7 +417,8 @@ def parse_concept_text(text: str, name: str = "") -> ConceptSpec:
             seen.add(a.name)
             deduped.append(a)
     return ConceptSpec(name=name, purpose="",
-                       state_lines=state_lines, actions=deduped)
+                       state_lines=state_lines, actions=deduped,
+                       entity=entity)
 
 
 def concept_spec_paths(concept_dirs: List[str]) -> Dict[str, str]:
