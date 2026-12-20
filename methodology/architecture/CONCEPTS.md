@@ -100,6 +100,21 @@ map (`attorneyStatus: Map<AttorneyId, Availability>`) — what is never fine is 
 bare name with no type at all. (`verify_concept_state_relational.py` enforces
 this at Stage 02.)
 
+**Optional `entity <Name>`.** When the individual has a natural entity name
+distinct from its identifier type, declare it in the concept header:
+
+```
+concept AccountEnrollment [AccountId]
+entity Account
+```
+
+The `## State` subject remains the identifier type (`AccountId`) per the rule
+above; Stage 03b uses `entity Account` to name the conceptual object type
+(`object-type Account identified-by AccountId`) and its facts over `Account`.
+This keeps the concept set-oriented and the data model faithful to ORM's
+entity/reference-scheme distinction. Without `entity`, an identifier-named
+entity (`AccountId`) is used, which is legal but less legible.
+
 **Separate views, even when they share a noun.** A `User` concept should not
 hold `username, password, email, displayname` together — those belong to
 different capabilities (naming, authentication, profiling) and different

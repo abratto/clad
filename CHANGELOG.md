@@ -12,6 +12,14 @@ file `methodology/` is the source of truth for what each version contains.
 
 ## [Unreleased]
 
+### Added
+
+- Optional `entity <Name>` concept-header directive; Stage 03b now models a conceptual entity with its reference scheme while the concept state stays identifier-subjected.
+
+### Fixed
+
+- Stage 03 multi-chain derivation: route-scoped edge identity in `generate_syncs.py` and per-scenario Sync Contract Matrix row resolution in `verify_sync_matrix.py`.
+
 ## [0.38.0] — 2026-11-18
 
 **Minor: Rmap conformance, richer constraints, and typed value codecs. CLAD's

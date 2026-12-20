@@ -30,7 +30,7 @@ import argparse
 import os
 import re
 import sys
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 import artifact_parsers as ap
 import clad_stages as cs
@@ -40,14 +40,51 @@ def _is_mandatory(r: ap.StateRelation) -> bool:
     return ap.role_flags(r.multiplicity)[0] is True
 
 
+def _subject_map(concept: ap.ConceptSpec, rels) -> Dict[str, str]:
+    """Map the concept's state subject type to its declared entity name.
+
+    `entity <Name>` in the concept header says the concept's individuals are
+    named entities (e.g. `Account`) rather than bare identifier types (e.g.
+    `AccountId`). The state remains identifier-subjected (CONCEPTS.md), but the
+    conceptual data model should expose the entity and its reference scheme.
+    Only a single simple subject type is mapped; a multi-subject concept needs
+    a more explicit mapping and is left unchanged.
+    """
+    if not concept.entity:
+        return {}
+    subjects = {r.subject_type.strip() for r in rels
+                if r.subject_type and not r.subject_type.startswith("(")}
+    if len(subjects) != 1:
+        return {}
+    return {next(iter(subjects)): concept.entity}
+
+
+def _mapped_subject(subject: str, subject_map: Dict[str, str]) -> str:
+    subject = subject.strip()
+    if subject.startswith("(") and subject.endswith(")"):
+        parts = [p.strip() for p in subject[1:-1].split(",")]
+        return "(" + ", ".join(subject_map.get(p, p) for p in parts) + ")"
+    return subject_map.get(subject, subject)
+
+
+def _mapped_fact(line: str, subject_map: Dict[str, str]) -> str:
+    m = re.match(r"^(\w+)\s*:\s*(.+?)\s*->\s*(.*)$", line)
+    if not m:
+        return line
+    subject = _mapped_subject(m.group(2).strip(), subject_map)
+    return f"{m.group(1)}: {subject} -> {m.group(3)}"
+
+
 def render(concept: ap.ConceptSpec) -> str:
     rels = ap.parse_state_relations(concept.state_lines)
     name = concept.name
+    subject_map = _subject_map(concept, rels)
 
     if not rels:
         return _render_stateless(name)
 
-    entity_types = sorted({r.subject_type for r in rels if r.subject_type})
+    entity_types = sorted({_mapped_subject(r.subject_type, subject_map)
+                           for r in rels if r.subject_type})
     value_types = sorted({r.value_type for r in rels if r.value_type})
     fact_types = [r.field for r in rels]
     unique_rels = [r.field for r in rels if r.unique]
@@ -188,7 +225,8 @@ def render(concept: ap.ConceptSpec) -> str:
     add("     2/4/5. See DATA_MODEL_NOTES.md §\"The conceptual model block\". -->")
     add("")
     add("```")
-    for line in _machine_model_block(name, rels, concept.state_lines):
+    for line in _machine_model_block(name, rels, concept.state_lines,
+                                     subject_map):
         add(line)
     add("```")
     add("")
@@ -215,7 +253,8 @@ def _model_entity_types(rels) -> List[str]:
     return out
 
 
-def _machine_model_block(name: str, rels, state_lines: List[str]) -> List[str]:
+def _machine_model_block(name: str, rels, state_lines: List[str],
+                         subject_map: Optional[Dict[str, str]] = None) -> List[str]:
     """The CSDP-aligned conceptual model consumed by Rmap.
 
     Object types are declared with their reference scheme (the first relation
@@ -223,6 +262,7 @@ def _machine_model_block(name: str, rels, state_lines: List[str]) -> List[str]:
     copied verbatim as a `fact` line — the two grammars are identical — and
     subtype / independent declarations carry over unchanged.
     """
+    subject_map = subject_map or {}
     L: List[str] = []
     # Subtype relations: a subtype has no reference scheme of its own — it
     # inherits the root supertype's, transitively (ORM: `isA` is transitive).
@@ -267,8 +307,13 @@ def _machine_model_block(name: str, rels, state_lines: List[str]) -> List[str]:
     # Reference scheme per object type: the ROOT entity's identifying-fact type
     # (a subtype inherits it transitively; a root with no `…Id` identifying fact
     # falls back to its own name). Declared types come first.
+    entity_refs = {mapped: original for original, mapped in subject_map.items()
+                   if original.endswith("Id")}
     for etype in _model_entity_types(rels):
-        L.append(f"object-type {etype} identified-by {_identifying_type(_root_entity(etype))}")
+        mapped = subject_map.get(etype, etype)
+        ref = entity_refs.get(mapped,
+                              _identifying_type(_root_entity(etype)))
+        L.append(f"object-type {mapped} identified-by {ref}")
     for raw in state_lines:
         line = raw.strip()
         if not line or line.startswith("#") or line.startswith(">"):
@@ -280,7 +325,7 @@ def _machine_model_block(name: str, rels, state_lines: List[str]) -> List[str]:
         elif re.match(r"^(unique|disjoint|exhaustive)\s*\(", line):
             L.append(line)  # set constraint carries over unchanged
         elif "->" in line:
-            L.append("fact " + line)
+            L.append("fact " + _mapped_fact(line, subject_map))
         # anything else is prose and contributes no clause
     return L
 
