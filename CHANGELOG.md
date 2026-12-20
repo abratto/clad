@@ -12,6 +12,14 @@ file `methodology/` is the source of truth for what each version contains.
 
 ## [Unreleased]
 
+## [0.39.0] — 2026-12-20
+
+**Minor: optional `entity <Name>` concept-header directive and multi-scenario
+Stage 03 derivation fixes. Stage 03b can model a conceptual entity with its
+reference scheme while concept state stays identifier-subjected; route-scoped
+carriers are no longer dropped and Sync Contract Matrix rows resolve against
+the cited scenario.**
+
 ### Added
 
 - Optional `entity <Name>` concept-header directive; Stage 03b now models a conceptual entity with its reference scheme while the concept state stays identifier-subjected.
