@@ -37,4 +37,4 @@
 - **Last gate passed:** worked example shipped (`examples/UC-00-login` Stage 05)
 - **Next stage:** start `UC-01-<slug>` Stage 00 (actor/goal)
 - **Blockers:** none
-- **Last updated:** 2026-09-24 — documented the ways of working (single session / one sub-agent per stage / session-per-stage) and reference-profile guidance; completed the `java-micronaut` transport/storage split and the Jena backend demotion.
+- **Last updated:** 2026-12-20 — quality-gate fixes for multi-scenario Stage 03 derivation and optional entity reference schemes; next stage remains start `UC-01-<slug>` Stage 00.
