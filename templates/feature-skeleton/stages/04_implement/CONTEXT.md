@@ -37,19 +37,19 @@ profile and the required commands have been executed for that sub-stage.
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| `../03b_data-model/output/` | 4 | Approved conceptual data models |
-| `../02_concepts/output/concept-bindings.md` | 4 | Which canonical concepts this feature uses |
-| `../../../../features/_system/concepts/` | 4 | Canonical concept specs (`state`, actions) |
-| `../02_concepts/output/<Name>.concept.md` | 4 | NEW/EXTEND proposals (not yet promoted) |
-| `../03_syncs/output/` | 4 | Sync specs |
-| `../../../../methodology/core/ITERATIVE_CHANGES.md` | 3 | Re-entry workflow for post-green changes |
-| `../../../../templates/artefact-impact-matrix.md` | 3 | Required `_changes/` worksheet for iterative changes |
-| `../../../../methodology/implementation/STAGES.md` | 3 | Stage 04 routing contract |
-| `../../../../methodology/implementation/RULES.md` | 3 | Hard rules |
-| `../../../../methodology/implementation/TESTING.md` | 3 | Spec-driven verification discipline |
-| `../../../../reference-impl/java-legible/README.md` (default profile) | 3 | Runtime evidence surface for the canonical fire-after-commit profile |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../03b_data-model/output/` | 4 | Full file | Approved conceptual data models |
+| `../02_concepts/output/concept-bindings.md` | 4 | Full file | Which canonical concepts this feature uses |
+| `../../../../features/_system/concepts/` | 4 | Full file | Canonical concept specs (`state`, actions) |
+| `../02_concepts/output/<Name>.concept.md` | 4 | Full file | NEW/EXTEND proposals (not yet promoted) |
+| `../03_syncs/output/` | 4 | Full file | Sync specs |
+| `../../../../methodology/core/ITERATIVE_CHANGES.md` | 3 | Full file | Re-entry workflow for post-green changes |
+| `../../../../templates/artefact-impact-matrix.md` | 3 | Full file | Required `_changes/` worksheet for iterative changes |
+| `../../../../methodology/implementation/STAGES.md` | 3 | §"The stage contract" through §"Stage-by-stage" | Stage 04 routing contract |
+| `../../../../methodology/implementation/RULES.md` | 3 | Full file | Hard rules |
+| `../../../../methodology/implementation/TESTING.md` | 3 | Full file | Spec-driven verification discipline |
+| `../../../../reference-impl/java-legible/README.md` (default profile) | 3 | Full file | Runtime evidence surface for the canonical fire-after-commit profile |
 
 ## Process
 

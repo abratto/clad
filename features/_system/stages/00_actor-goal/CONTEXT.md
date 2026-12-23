@@ -32,14 +32,14 @@ agreement. Do not create any UC folder during this stage.
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| (the human's brief) | — | Source of intent |
-| Skill: `clad-system-scoping` | 3 | System scoping reference (see skills/ directory) |
-| `../../../templates/actors.md` | 3 | Output template |
-| `../../../templates/goals.md` | 3 | Output template |
-| `../../../templates/port-spec.md` | 3 | Optional output template when an external adapter contract exists |
-| `../../../methodology/implementation/STAGES.md` | 3 | §"Scope: system-level vs per-UC" and §"Stage 00 — `00_actor-goal/`" — collaboration semantics |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| (the human's brief) | — | Full file | Source of intent |
+| Skill: `clad-system-scoping` | 3 | Full file | System scoping reference (see .agents/skills/ directory) |
+| `../../../templates/actors.md` | 3 | Full file | Output template |
+| `../../../templates/goals.md` | 3 | Full file | Output template |
+| `../../../templates/port-spec.md` | 3 | Full file | Optional output template when an external adapter contract exists |
+| `../../../methodology/implementation/STAGES.md` | 3 | §"Scope: system-level vs per-UC" and §"Stage-by-stage" (Stage 00 row) | §"Scope: system-level vs per-UC" and §"Stage 00 — `00_actor-goal/`" — collaboration semantics |
 
 ## Process
 

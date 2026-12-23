@@ -421,7 +421,7 @@ CLAD was created by **Alan Potosnak**. See [`NOTICE`](NOTICE) and
 
 CLAD works with any agent framework. Agents that support
 [agentskills.io](https://agentskills.io) auto-discover CLAD skills from
-the `skills/` directory. No platform-specific configuration is required.
+the `.agents/skills/` directory. No platform-specific configuration is required.
 
 ## Repository layout
 
@@ -434,7 +434,7 @@ clad/
 ├── .cursor/rules/clad.mdc           Adapter -> AGENTS.md
 ├── clad.properties                  Project-wide settings
 ├── CONTEXT.md                       Workspace routing
-├── skills/                          Portable agent skills (agentskills.io)
+├── .agents/skills/                  Portable agent skills (agentskills.io)
 ├── quality-gate/                    Deterministic Python checks
 │
 ├── methodology/
@@ -475,4 +475,4 @@ Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
   [arXiv 2508.14511](https://arxiv.org/abs/2508.14511)
 - Van Clief, J. (2026). *Interpretable Context Methodology (ICM).*
   [arXiv 2603.16021](https://arxiv.org/abs/2603.16021) ·
-  [github.com/RinDig/Interpretable-Context-Methodology-ICM-](https://github.com/RinDig/Interpretable-Context-Methodology-ICM-)
+  [github.com/RinDig/Interpretable-Context-Methodology](https://github.com/RinDig/Interpretable-Context-Methodology)

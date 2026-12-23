@@ -11,7 +11,7 @@ When suggesting code or edits in this repository:
    (`stages/NN_*/`) the user is working in. Open that stage's
    `CONTEXT.md` before suggesting anything.
 3. Load only the files that the stage's `Inputs` table names. When a
-   `Skill:` entry is present, load that skill from `skills/` first.
+   `Skill:` entry is present, load that skill from `.agents/skills/` first.
 4. Honour the hard rules in `AGENTS.md` §5 — especially "no concept
    imports another concept" and "syncs are declarative."
 5. Write outputs only into the stage's `output/` folder.

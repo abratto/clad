@@ -12,6 +12,15 @@ file `methodology/` is the source of truth for what each version contains.
 
 ## [Unreleased]
 
+### Changed
+
+- Stage `CONTEXT.md` `Inputs` tables add an optional `Section/Scope` column (default `Full file`) so long reference files can be loaded by section while preserving the closed-input contract.
+- Agent Skills move to the canonical project discovery path `.agents/skills/`; stage contracts, adapters, and docs follow the single tree, and quality-gate tests validate Agent Skills frontmatter and stage `Skill:` references.
+
+### Fixed
+
+- ICM repository links in `README.md`, `methodology/reference/CITATIONS.md`, and `NOTICE` now point to the current repository URL.
+
 ## [0.39.0] — 2026-12-20
 
 **Minor: optional `entity <Name>` concept-header directive and multi-scenario

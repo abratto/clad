@@ -11,7 +11,7 @@ In particular, before editing or generating any file:
 3. Open the stage contract for the feature you are working on:
    `features/UC-XX/stages/NN_*/CONTEXT.md`.
 4. Load only the files that the stage's `Inputs` table names. If the
-   table lists a `Skill:` entry, load that skill from `skills/` first —
+   table lists a `Skill:` entry, load that skill from `.agents/skills/` first —
    its SKILL.md body names the specific `methodology/` and `templates/`
    files to load next.
 5. Write to that stage's `output/` folder and stop at the review gate.

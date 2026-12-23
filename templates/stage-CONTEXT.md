@@ -9,13 +9,15 @@
 
 > Layer 4 (working) inputs are the previous stage's `output/`.
 > Layer 3 (reference) inputs are stable methodology files. List
-> exactly the files the agent must load — no more, no less.
+> exactly the files and sections the agent must load — no more, no less.
+> `Section/Scope` names the relevant section(s) of a large reference file,
+> or `Full file` when the whole document is required.
 
-| Path | Layer | Why |
-|---|---|---|
-| `../<previous-stage>/output/` | 4 | Working artefacts from prior stage |
-| `../../../../methodology/<...>` | 3 | Reference material |
-| `../../_config/<...>` | 3 | Feature-scoped reference |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../<previous-stage>/output/` | 4 | `Full file` | Working artefacts from prior stage |
+| `../../../../methodology/<...>` | 3 | `Full file`, or `§"<section>"` | Reference material |
+| `../../_config/<...>` | 3 | `Full file` | Feature-scoped reference |
 
 ## Process
 

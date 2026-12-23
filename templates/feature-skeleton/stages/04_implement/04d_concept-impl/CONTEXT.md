@@ -20,19 +20,19 @@ is in a sync.
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| `../04b_contract/output/` | 4 | The contract each concept action must satisfy |
-| `../../02_concepts/output/concept-bindings.md` | 4 | Which canonical concepts this feature uses |
-| `../../../../../features/_system/concepts/` | 4 | Canonical concept specs |
-| `../../02_concepts/output/<Name>.concept.md` | 4 | NEW/EXTEND proposals not yet promoted |
-| `../../03_syncs/output/` | 4 | Syncs that consume concept completion fields |
-| `../04c_acceptance-tests/output/acceptance-spec.md` | 4 | What the native tests must ultimately make true |
-| `../../../_config/build-and-test.md` | 3 | Canonical build/test command |
-| `../../../../../templates/test-intent-derivation-map.md` | 3 | Derivation-map template |
-| `../../../../../methodology/implementation/TESTING.md` | 3 | Spec-driven verification discipline |
-| `../../../../../methodology/architecture/FLOW_TOKENS.md` | 3 | Completion-field / token rules |
-| Skill: `clad-concept-impl` | 3 | Concept test + implementation reference |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../04b_contract/output/` | 4 | Full file | The contract each concept action must satisfy |
+| `../../02_concepts/output/concept-bindings.md` | 4 | Full file | Which canonical concepts this feature uses |
+| `../../../../../features/_system/concepts/` | 4 | Full file | Canonical concept specs |
+| `../../02_concepts/output/<Name>.concept.md` | 4 | Full file | NEW/EXTEND proposals not yet promoted |
+| `../../03_syncs/output/` | 4 | Full file | Syncs that consume concept completion fields |
+| `../04c_acceptance-tests/output/acceptance-spec.md` | 4 | Full file | What the native tests must ultimately make true |
+| `../../../_config/build-and-test.md` | 3 | Full file | Canonical build/test command |
+| `../../../../../templates/test-intent-derivation-map.md` | 3 | Full file | Derivation-map template |
+| `../../../../../methodology/implementation/TESTING.md` | 3 | Full file | Spec-driven verification discipline |
+| `../../../../../methodology/architecture/FLOW_TOKENS.md` | 3 | §"Required fields" through §"Payload rules" | Completion-field / token rules |
+| Skill: `clad-concept-impl` | 3 | Full file | Concept test + implementation reference |
 
 ## Process
 
