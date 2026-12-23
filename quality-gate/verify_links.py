@@ -4,7 +4,7 @@ verify_links.py — Validate cross-reference links in CLAD layer-0/3 docs.
 
 Scans the stable documentation surface that AGENTS.md and each stage
 CONTEXT.md route agents through — AGENTS.md, CONTEXT.md, methodology/,
-templates/, skills/, and the statement docs — and verifies that every
+templates/, .agents/skills/, and the statement docs — and verifies that every
 relative-file markdown link resolves to an existing target. This catches
 the exact class of drift where a doc cross-references an artefact that a
 later iterative change renamed (e.g. User.concept.md -> UserNaming.concept.md).
@@ -34,7 +34,7 @@ import check_runner as cr  # noqa: E402
 
 LINK_RE = re.compile(r"\]\(\s*([^)]+?)\s*\)")
 FENCE_RE = re.compile(r"^\s*(```|~~~)", re.MULTILINE)
-TRACKED_DIRS = ("methodology", "templates", "skills", "examples")
+TRACKED_DIRS = ("methodology", "templates", ".agents/skills", "examples")
 TRACKED_FILES = ("AGENTS.md", "CONTEXT.md", "CLAUDE.md")
 IGNORED_PATH_PARTS = ("/output/", "CHANGELOG.md", "/maintenance/", "/.git/")
 

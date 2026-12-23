@@ -29,15 +29,16 @@ read these files directly instead: `AGENTS.md` §1–3, `CONTEXT.md`,
 
 1. **Read the contract first.** Before writing anything, open the relevant
    `CONTEXT.md` (workspace, then feature stage) and read its `Inputs`,
-   `Process`, `Outputs` sections. Load only the files listed in `Inputs`.
+   `Process`, `Outputs` sections. Load only the files and sections listed
+   in `Inputs` (`Section/Scope` defaults to `Full file`).
    If a feature-local stage contract is stale relative to updated CLAD
    safety or sequencing rules in `methodology/` or the stage template,
    stop and refresh the feature-local contract before continuing that
    stage. Do not keep executing a stale copied contract once the drift is
    visible.
    Each stage's `Inputs`/`Outputs`/`Verify` sections are the authoritative
-   file manifest — load exactly the files they name, nothing more. The
-   machine-readable projection is `quality-gate/describe_feature.py`.
+   file-and-section manifest — load exactly what they name, nothing more.
+   The machine-readable projection is `quality-gate/describe_feature.py`.
 2. **Write to `output/` and stop at the gate.** Every stage ends with a
     review gate. After you write the stage's outputs, summarise what you
     produced and **wait** for the human to inspect/edit before moving on.
@@ -200,7 +201,8 @@ When you start work, identify which layer each file belongs to:
 | 4 | "What am I working on?" (per-run) | `features/UC-XX/stages/NN_*/output/` |
 
 Load Layers 0–2 always. Load Layer 3 only as the stage `Inputs` table
-specifies. Layer 4 is what you produce or consume between stages.
+specifies — for the named `Section/Scope`, or the full file when it says
+`Full file`. Layer 4 is what you produce or consume between stages.
 
 ### 4a. Project-wide configuration (`clad.properties`)
 
@@ -231,7 +233,7 @@ current value from `clad.properties` rather than a quoted copy.
 ### 4b. Agent Skills (with fallback)
 
 CLAD ships portable, on-demand expertise packages as [Agent Skills](https://agentskills.io)
-under the `skills/` directory (each a folder with a `SKILL.md`).
+under the `.agents/skills/` directory (each a folder with a `SKILL.md`).
 
 **If your agent cannot load skills** (reports "skill not found" or only
 lists built-in skills), read the corresponding raw files instead:
@@ -240,7 +242,7 @@ lists built-in skills), read the corresponding raw files instead:
 |---|---|
 | `clad-handover` (session start) | `AGENTS.md` §1–2, `CONTEXT.md`, `methodology/implementation/HANDOVER.md`, `features/UC-XX-<slug>/RESUME.md` |
 | `clad-quality-gate` (between stages) | `methodology/implementation/QUALITY_GATE.md`, then the current stage's `CONTEXT.md` §Verify |
-| Any stage skill (01–05) | The stage's `CONTEXT.md` and the files its `Inputs` table lists — load those directly, skip the skill |
+| Any stage skill (01–05) | The stage's `CONTEXT.md` and the files/sections its `Inputs` table lists — load those directly, skip the skill |
 
 The stage contract is authoritative and identical either way: a skill
 adds on-demand guidance but never overrides the stage `CONTEXT.md`
@@ -345,5 +347,5 @@ Full pointers:
 - Handover protocol: [`methodology/implementation/HANDOVER.md`](methodology/implementation/HANDOVER.md)
 - Corpus health report: `./clad corpus-status` (read-only; concept history, stale snapshots, remodel candidates)
 - Optional overlays: [`TRACKING.md`](methodology/overlays/TRACKING.md), [`PLANNING.md`](methodology/overlays/PLANNING.md), [`DECISIONS.md`](methodology/overlays/DECISIONS.md), [`LOCAL_LLM.md`](methodology/overlays/LOCAL_LLM.md), [`PORTS_AND_ADAPTERS.md`](methodology/overlays/PORTS_AND_ADAPTERS.md)
-- Agent Skills reference: [`skills/`](skills/)
+- Agent Skills reference: [`.agents/skills/`](.agents/skills/)
 - Citations: [`methodology/reference/CITATIONS.md`](methodology/reference/CITATIONS.md)

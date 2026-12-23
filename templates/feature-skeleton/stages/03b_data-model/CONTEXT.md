@@ -21,15 +21,15 @@ property IRI, migration, or schema library, you are too far downstream.
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| `../../../../features/_system/concepts/` | 4 | Canonical concept state sections |
-| `../02_concepts/output/<Name>.concept.md` | 4 | NEW/EXTEND proposals (not yet promoted) — same anatomy |
-| `../03a_dependency-review/output/pattern-d-summary.md` | 4 | Approved cross-concept fields that must be exposed conceptually |
-| Skill: `clad-data-modeling` | 3 | Data modeling reference (see skills/ directory) |
-| `../../../../methodology/architecture/DATA_MODEL_NOTES.md` | 3 | Conceptual data-model procedure |
-| `../../../../methodology/implementation/RULES.md` | 3 | Hard rules R1, R2 |
-| `../../../../templates/data-model.md` | 3 | Output template |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../../../../features/_system/concepts/` | 4 | Full file | Canonical concept state sections |
+| `../02_concepts/output/<Name>.concept.md` | 4 | Full file | NEW/EXTEND proposals (not yet promoted) — same anatomy |
+| `../03a_dependency-review/output/pattern-d-summary.md` | 4 | Full file | Approved cross-concept fields that must be exposed conceptually |
+| Skill: `clad-data-modeling` | 3 | Full file | Data modeling reference (see .agents/skills/ directory) |
+| `../../../../methodology/architecture/DATA_MODEL_NOTES.md` | 3 | §"When this file applies" through §"Output shape" | Conceptual data-model procedure |
+| `../../../../methodology/implementation/RULES.md` | 3 | §"R1. No concept imports or references another concept" and §"R2. One named persistence region per concept" | Hard rules R1, R2 |
+| `../../../../templates/data-model.md` | 3 | Full file | Output template |
 
 ## Process
 

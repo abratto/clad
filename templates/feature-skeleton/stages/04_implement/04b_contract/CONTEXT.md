@@ -22,14 +22,14 @@ upstream (Stage 02), not here.
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| `../../02_concepts/output/concept-bindings.md` | 4 | Which canonical concepts this feature uses |
-| `../../../../../features/_system/concepts/` | 4 | Canonical concept specs (`state`, actions) |
-| `../../02_concepts/output/<Name>.concept.md` | 4 | NEW/EXTEND proposals (not yet promoted) |
-| `../../../../../features/_system/stages/00_actor-goal/output/port-spec.md` | 4 | Required when present; external adapter response-shape contract |
-| Skill: `clad-spec-extraction` | 3 | contract extraction reference (see skills/ directory) |
-| `../../../../../templates/contract.md` | 3 | Output template |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../../02_concepts/output/concept-bindings.md` | 4 | Full file | Which canonical concepts this feature uses |
+| `../../../../../features/_system/concepts/` | 4 | Full file | Canonical concept specs (`state`, actions) |
+| `../../02_concepts/output/<Name>.concept.md` | 4 | Full file | NEW/EXTEND proposals (not yet promoted) |
+| `../../../../../features/_system/stages/00_actor-goal/output/port-spec.md` | 4 | Full file | Required when present; external adapter response-shape contract |
+| Skill: `clad-spec-extraction` | 3 | Full file | contract extraction reference (see .agents/skills/ directory) |
+| `../../../../../templates/contract.md` | 3 | Full file | Output template |
 
 ## Process
 

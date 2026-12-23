@@ -38,20 +38,20 @@ a unit test, you are at the wrong layer. Read
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| `../../01_usecase/output/usecase.md` | 4 | Scenarios, triggers, preconditions, postconditions |
-| `../../01b_chain-table/output/` | 4 | Expected action/outcome chain per scenario |
-| `../../03_syncs/output/` | 4 | Response literals (`then` clauses) |
-| `../04b_contract/output/` | 4 | Action signatures and outcome enums |
-| `../../../../../features/_system/stages/00_actor-goal/output/port-spec.md` | 4 | Required when present; inbound `@contract` scenarios |
-| `../../../_config/build-and-test.md` | 3 | Canonical build/test command |
-| `../../../_config/package-and-layout.md` | 3 | Test-source root and package layout |
-| `../../../../../methodology/architecture/FLOW_TOKENS.md` | 3 | Token semantics, casing rules, payload rules |
-| `../../../../../methodology/implementation/TESTING.md` | 3 | Spec-driven verification discipline |
-| `../../../../../templates/acceptance-spec.md` | 3 | Acceptance Spec output template |
-| `../../../../../templates/http-integration-test.java` | 3 | Profile-specific end-to-end adapter test |
-| Skill: `clad-flow-testing` | 3 | Acceptance-spec and flow-test reference |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../../01_usecase/output/usecase.md` | 4 | Full file | Scenarios, triggers, preconditions, postconditions |
+| `../../01b_chain-table/output/` | 4 | Full file | Expected action/outcome chain per scenario |
+| `../../03_syncs/output/` | 4 | Full file | Response literals (`then` clauses) |
+| `../04b_contract/output/` | 4 | Full file | Action signatures and outcome enums |
+| `../../../../../features/_system/stages/00_actor-goal/output/port-spec.md` | 4 | Full file | Required when present; inbound `@contract` scenarios |
+| `../../../_config/build-and-test.md` | 3 | Full file | Canonical build/test command |
+| `../../../_config/package-and-layout.md` | 3 | Full file | Test-source root and package layout |
+| `../../../../../methodology/architecture/FLOW_TOKENS.md` | 3 | §"Required fields" through §"Payload rules" | Token semantics, casing rules, payload rules |
+| `../../../../../methodology/implementation/TESTING.md` | 3 | Full file | Spec-driven verification discipline |
+| `../../../../../templates/acceptance-spec.md` | 3 | Full file | Acceptance Spec output template |
+| `../../../../../templates/http-integration-test.java` | 3 | Full file | Profile-specific end-to-end adapter test |
+| Skill: `clad-flow-testing` | 3 | Full file | Acceptance-spec and flow-test reference |
 
 ## Process
 

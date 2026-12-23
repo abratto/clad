@@ -24,14 +24,14 @@ under-specifying them.
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| `../../../_system/stages/00_actor-goal/output/actors.md` | 4 | Confirmed actors |
-| `../../../_system/stages/00_actor-goal/output/goals.md` | 4 | Confirmed goals |
-| Skill: `clad-usecase-authoring` | 3 | Use case authoring reference (see skills/ directory) |
-| `../../../../methodology/core/CLAD.md` | 3 | Methodology |
-| `../../../../templates/usecase.md` | 3 | Output template |
-| `../../_config/voice.md` | 3 | Feature voice |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../../../_system/stages/00_actor-goal/output/actors.md` | 4 | Full file | Confirmed actors |
+| `../../../_system/stages/00_actor-goal/output/goals.md` | 4 | Full file | Confirmed goals |
+| Skill: `clad-usecase-authoring` | 3 | Full file | Use case authoring reference (see .agents/skills/ directory) |
+| `../../../../methodology/core/CLAD.md` | 3 | Full file | Methodology |
+| `../../../../templates/usecase.md` | 3 | Full file | Output template |
+| `../../_config/voice.md` | 3 | Full file | Feature voice |
 
 ## Process
 

@@ -4,7 +4,7 @@ generate_gate_index.py — emit `quality-gate/INDEX.md` from the machine map.
 
 Why this exists:
   `quality-gate/` is a flat directory of ~69 Python files. The hand-written
-  catalogs (skills/clad-quality-gate/SKILL.md, QUALITY_GATE.md) restate what
+  catalogs (.agents/skills/clad-quality-gate/SKILL.md, QUALITY_GATE.md) restate what
   `clad_stages.py` already knows, so they drift. This generator reads the real
   map — `clad_stages.STAGES` (stage -> checks), plus the project-level calls in
   `verify_artefacts.py`, the pre-commit hook, and `test.command` — and emits one

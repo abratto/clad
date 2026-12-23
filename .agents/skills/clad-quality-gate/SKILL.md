@@ -27,7 +27,7 @@ this order:
 
 1. **The current stage's `CONTEXT.md` `## Verify` section** — the authoritative
    commands for *this* stage. Run every item.
-2. **[`quality-gate/INDEX.md`](../../quality-gate/INDEX.md)** — the generated,
+2. **[`quality-gate/INDEX.md`](../../../quality-gate/INDEX.md)** — the generated,
    always-current map of every gate script: what it checks, when it runs
    (stage / project-level / pre-commit), and whether it is a gate or advisory.
    Regenerate with `python3 quality-gate/generate_gate_index.py`.

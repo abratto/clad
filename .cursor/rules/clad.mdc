@@ -20,7 +20,7 @@ performing any action.
   Outputs) and an `output/` folder.
 - Load only the files named in the current stage's `Inputs` table.
   Prefer any `Skill:` entry first — it names a portable skill under
-  `skills/` whose SKILL.md body lists the `methodology/` and
+  `.agents/skills/` whose SKILL.md body lists the `methodology/` and
   `templates/` files to load next.
 - Write outputs only into the current stage's `output/` folder.
 - Stop at the review gate after each stage. Do not anticipate the next

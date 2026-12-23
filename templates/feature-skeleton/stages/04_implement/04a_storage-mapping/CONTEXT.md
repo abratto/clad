@@ -29,15 +29,15 @@ back to Stage 03b and repair the conceptual model first.
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| `../../03b_data-model/output/` | 4 | Approved conceptual data models |
-| `../../../_config/package-and-layout.md` | 3 | Canonical package/source-root settings for this feature |
-| Skill: `clad-storage-mapping` | 3 | Storage mapping reference (see skills/ directory) |
-| `../../../../../methodology/implementation/RULES.md` | 3 | Hard rule R2 |
-| `../../../../../methodology/implementation/STORAGE_MAPPING.md` | 3 | Profile mapping procedure |
-| `../../../../../templates/storage.md` | 3 | Default storage-mapping output shape |
-| Profile reference docs (e.g. `reference-impl/<profile>/README.md`) | 3 | Storage conventions |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../../03b_data-model/output/` | 4 | Full file | Approved conceptual data models |
+| `../../../_config/package-and-layout.md` | 3 | Full file | Canonical package/source-root settings for this feature |
+| Skill: `clad-storage-mapping` | 3 | Full file | Storage mapping reference (see .agents/skills/ directory) |
+| `../../../../../methodology/implementation/RULES.md` | 3 | §"R2. One named persistence region per concept" | Hard rule R2 |
+| `../../../../../methodology/implementation/STORAGE_MAPPING.md` | 3 | Full file | Profile mapping procedure |
+| `../../../../../templates/storage.md` | 3 | Full file | Default storage-mapping output shape |
+| Profile reference docs (e.g. `reference-impl/<profile>/README.md`) | 3 | Full file | Storage conventions |
 
 ## Process
 

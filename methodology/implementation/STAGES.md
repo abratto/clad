@@ -277,8 +277,9 @@ Each stage's `CONTEXT.md` follows the standard shape in
 **Inputs / Process / Outputs / Verify / Gate**.
 
 The `Inputs` table is **load-bearing**: an agent must load *exactly*
-those files, no more. The `Outputs` list is closed: an agent must not
-write files that are not on it.
+the files and named `Section/Scope` entries it lists, no more. `Full file`
+means the whole file; a section scope limits the read to that slice. The
+`Outputs` list is closed: an agent must not write files that are not on it.
 
 The `Verify` section is also load-bearing: before requesting the human
 gate, the agent must run every `Verify` item as a pass/fail self-audit.
@@ -389,9 +390,9 @@ Generators are **manual-first**: the agent invokes them per the stage contract;
 `advance.py` does not auto-run them. This keeps the deterministic step a
 deliberate, reviewable action rather than a hidden one.
 
-Skill files under [`../../skills/`](../../skills/) provide on-demand stage guidance
+Skill files under [`../../.agents/skills/`](../../.agents/skills/) provide on-demand stage guidance
 for agent frameworks that support Agent Skills. Stage `02_concepts/`, for
-example, has a companion at [`../../skills/clad-concept-design/SKILL.md`](../../skills/clad-concept-design/SKILL.md).
+example, has a companion at [`../../.agents/skills/clad-concept-design/SKILL.md`](../../.agents/skills/clad-concept-design/SKILL.md).
 
 ## Maintenance route
 

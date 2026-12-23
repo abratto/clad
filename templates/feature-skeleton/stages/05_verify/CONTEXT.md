@@ -24,16 +24,16 @@ that the deployable thing actually runs (Part 2, smoke). Without it,
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| `../01_usecase/output/usecase.md` | 4 | Scenarios to verify against |
-| `../03_syncs/output/` | 4 | Authorising sync rules |
-| `../04_implement/04c_acceptance-tests/output/acceptance-spec.md` | 4 | Acceptance Spec + native flow tests for cross-reference |
-| (a flow-token log from a representative test run) | 4 | Runtime evidence |
-| Skill: `clad-verification` | 3 | Verification reference (see skills/ directory) |
-| `../../../../methodology/architecture/FLOW_TOKENS.md` | 3 | Token semantics |
-| `../../../../reference-impl/java-legible/README.md` (default profile) | 3 | Runtime evidence surface for the canonical fire-after-commit profile (`DebugApi`, archived flow records) |
-| `../../../../methodology/overlays/TRACKING.md` | 3 | Optional — only if the TRACKING overlay is in use |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../01_usecase/output/usecase.md` | 4 | Full file | Scenarios to verify against |
+| `../03_syncs/output/` | 4 | Full file | Authorising sync rules |
+| `../04_implement/04c_acceptance-tests/output/acceptance-spec.md` | 4 | Full file | Acceptance Spec + native flow tests for cross-reference |
+| (a flow-token log from a representative test run) | 4 | Full file | Runtime evidence |
+| Skill: `clad-verification` | 3 | Full file | Verification reference (see .agents/skills/ directory) |
+| `../../../../methodology/architecture/FLOW_TOKENS.md` | 3 | §"Required fields" through §"In stage 05_verify/" | Token semantics |
+| `../../../../reference-impl/java-legible/README.md` (default profile) | 3 | Full file | Runtime evidence surface for the canonical fire-after-commit profile (`DebugApi`, archived flow records) |
+| `../../../../methodology/overlays/TRACKING.md` | 3 | Full file | Optional — only if the TRACKING overlay is in use |
 
 ## Process
 

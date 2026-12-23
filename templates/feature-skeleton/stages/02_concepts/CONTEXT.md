@@ -41,20 +41,20 @@ type, stop — that coordination belongs in a sync, not in this file.
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| `../01_usecase/output/usecase.md` | 4 | Use case |
-| `../01a_responsibility-map/output/responsibility-map.md` | 4 | The agreed concept set + each concept's `Origin` (reuse / extend / new) |
-| `../01b_chain-table/output/` | 4 | The agreed action choreography (per scenario) — **read every file before naming any outcome** |
-| `../../../../features/_system/concepts-catalog.md` | 4 | Canonical vocabulary index — reuse an existing concept/action before proposing |
-| `../../../../features/_system/concept-dependence.md` | 4 | App-level extrinsic graph — for proposed dependence claims |
-| `../../../../features/_system/concepts/<Name>.concept.md` | 4 | The canonical spec for every REUSE / EXTEND concept |
-| `../../../_system/stages/00_actor-goal/output/actors.md` | 4 | For cross-stage check |
-| Skill: `clad-concept-design` | 3 | Concept design reference (see skills/ directory) |
-| `../../../../methodology/architecture/CONCEPTS.md` | 3 | Concept anatomy |
-| `../../../../methodology/implementation/RULES.md` | 3 | Hard rules R1, R2 |
-| `../../../../templates/concept.md` | 3 | Proposal output template |
-| `../../../../templates/concept-bindings.md` | 3 | Bindings output template |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../01_usecase/output/usecase.md` | 4 | Full file | Use case |
+| `../01a_responsibility-map/output/responsibility-map.md` | 4 | Full file | The agreed concept set + each concept's `Origin` (reuse / extend / new) |
+| `../01b_chain-table/output/` | 4 | Full file | The agreed action choreography (per scenario) — **read every file before naming any outcome** |
+| `../../../../features/_system/concepts-catalog.md` | 4 | Full file | Canonical vocabulary index — reuse an existing concept/action before proposing |
+| `../../../../features/_system/concept-dependence.md` | 4 | Full file | App-level extrinsic graph — for proposed dependence claims |
+| `../../../../features/_system/concepts/<Name>.concept.md` | 4 | Full file | The canonical spec for every REUSE / EXTEND concept |
+| `../../../_system/stages/00_actor-goal/output/actors.md` | 4 | Full file | For cross-stage check |
+| Skill: `clad-concept-design` | 3 | Full file | Concept design reference (see .agents/skills/ directory) |
+| `../../../../methodology/architecture/CONCEPTS.md` | 3 | Full file | Concept anatomy |
+| `../../../../methodology/implementation/RULES.md` | 3 | §"R1. No concept imports or references another concept" and §"R2. One named persistence region per concept" | Hard rules R1, R2 |
+| `../../../../templates/concept.md` | 3 | Full file | Proposal output template |
+| `../../../../templates/concept-bindings.md` | 3 | Full file | Bindings output template |
 
 > The catalog, dependence graph, and corpus are **conditional** inputs: a
 > project's first feature has none, and every concept is `new`. Load them when

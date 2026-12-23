@@ -121,7 +121,7 @@ which blocks because a cycle is not a judgement call.
 Jake Van Clief. **Interpretable Context Methodology (ICM).** 2026.
 
 - arXiv: [2603.16021](https://arxiv.org/abs/2603.16021)
-- Repository: [github.com/RinDig/Interpretable-Context-Methodology-ICM-](https://github.com/RinDig/Interpretable-Context-Methodology-ICM-)
+- Repository: [github.com/RinDig/Interpretable-Context-Methodology](https://github.com/RinDig/Interpretable-Context-Methodology)
 - License: MIT
 
 ICM contributes the five-layer context hierarchy, the numbered-stage

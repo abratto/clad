@@ -15,18 +15,18 @@ effectiveness is measured by **mutation score**.
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| `../../03_syncs/output/` | 4 | Approved sync specs (the contract) |
-| `../../03a_dependency-review/output/` | 4 | Route scope / coordination cards |
-| `../04b_contract/output/` | 4 | Trigger + then-action signatures |
-| `../04c_acceptance-tests/output/acceptance-spec.md` | 4 | The scenarios that must go green |
-| `../04d_concept-impl/output/verification-evidence.md` | 4 | Concept tests green before syncs |
-| `../../../_config/build-and-test.md` | 3 | Canonical build/test command |
-| `../../../../../templates/test-intent-derivation-map.md` | 3 | Derivation-map template |
-| `../../../../../methodology/implementation/TESTING.md` | 3 | Spec-driven verification discipline |
-| `../../../../../methodology/implementation/RULES.md` | 3 | R3/R11/R12/R15 and the rest |
-| Skill: `clad-sync-impl` | 3 | Sync test + implementation reference |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../../03_syncs/output/` | 4 | Full file | Approved sync specs (the contract) |
+| `../../03a_dependency-review/output/` | 4 | Full file | Route scope / coordination cards |
+| `../04b_contract/output/` | 4 | Full file | Trigger + then-action signatures |
+| `../04c_acceptance-tests/output/acceptance-spec.md` | 4 | Full file | The scenarios that must go green |
+| `../04d_concept-impl/output/verification-evidence.md` | 4 | Full file | Concept tests green before syncs |
+| `../../../_config/build-and-test.md` | 3 | Full file | Canonical build/test command |
+| `../../../../../templates/test-intent-derivation-map.md` | 3 | Full file | Derivation-map template |
+| `../../../../../methodology/implementation/TESTING.md` | 3 | Full file | Spec-driven verification discipline |
+| `../../../../../methodology/implementation/RULES.md` | 3 | Full file | R3/R11/R12/R15 and the rest |
+| Skill: `clad-sync-impl` | 3 | Full file | Sync test + implementation reference |
 
 ## Process
 

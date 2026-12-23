@@ -20,16 +20,16 @@ signatures or coordination here. Names and one-line state only.
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| `../01_usecase/output/usecase.md` | 4 | Scenarios to cover |
-| `../../../../features/_system/concepts-catalog.md` | 4 | Canonical vocabulary index — does the concept/action already exist? |
-| `../../../../features/_system/concept-dependence.md` | 4 | App-level extrinsic graph — existing dependence claims |
-| `../../../_system/stages/00_actor-goal/output/actors.md` | 4 | For cross-stage check |
-| Skill: `clad-responsibility-mapping` | 3 | Responsibility map reference (see skills/ directory) |
-| `../../../../methodology/architecture/CONCEPTS.md` | 3 | What counts as a concept |
-| `../../../../methodology/implementation/RULES.md` | 3 | Hard rule R1 |
-| `../../../../templates/responsibility-map.md` | 3 | Output template |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../01_usecase/output/usecase.md` | 4 | Full file | Scenarios to cover |
+| `../../../../features/_system/concepts-catalog.md` | 4 | Full file | Canonical vocabulary index — does the concept/action already exist? |
+| `../../../../features/_system/concept-dependence.md` | 4 | Full file | App-level extrinsic graph — existing dependence claims |
+| `../../../_system/stages/00_actor-goal/output/actors.md` | 4 | Full file | For cross-stage check |
+| Skill: `clad-responsibility-mapping` | 3 | Full file | Responsibility map reference (see .agents/skills/ directory) |
+| `../../../../methodology/architecture/CONCEPTS.md` | 3 | §"Is it a concept? — heuristics for agents" | What counts as a concept |
+| `../../../../methodology/implementation/RULES.md` | 3 | §"R1. No concept imports or references another concept" | Hard rule R1 |
+| `../../../../templates/responsibility-map.md` | 3 | Full file | Output template |
 
 ## Process
 

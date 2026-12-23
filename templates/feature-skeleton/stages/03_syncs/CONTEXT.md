@@ -22,18 +22,18 @@ the sync just says *"when outcome X fires → then call Y."*
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| `../01_usecase/output/usecase.md` | 4 | Scenarios to satisfy |
-| `../02_concepts/output/concept-bindings.md` | 4 | Which canonical concepts this feature uses, and the actions it binds |
-| `../../../../features/_system/concepts/` | 4 | The canonical concept specs (`state`, actions) — source of truth for signatures |
-| `../02_concepts/output/<Name>.concept.md` | 4 | NEW/EXTEND proposals (not yet promoted) — same anatomy |
-| `../01b_chain-table/output/` | 4 | The action chain each sync formalises |
-| Skill: `clad-sync-design` | 3 | Sync design reference (see skills/ directory) |
-| `../../../../methodology/architecture/SYNCHRONIZATIONS.md` | 3 | Sync semantics |
-| `../../../../methodology/architecture/SYNC_PATTERNS.md` | 3 | The four legal `where` patterns (A/B/C/D) |
-| `../../../../methodology/implementation/RULES.md` | 3 | Hard rule R3 |
-| `../../../../templates/sync.md` | 3 | Output template |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../01_usecase/output/usecase.md` | 4 | Full file | Scenarios to satisfy |
+| `../02_concepts/output/concept-bindings.md` | 4 | Full file | Which canonical concepts this feature uses, and the actions it binds |
+| `../../../../features/_system/concepts/` | 4 | Full file | The canonical concept specs (`state`, actions) — source of truth for signatures |
+| `../02_concepts/output/<Name>.concept.md` | 4 | Full file | NEW/EXTEND proposals (not yet promoted) — same anatomy |
+| `../01b_chain-table/output/` | 4 | Full file | The action chain each sync formalises |
+| Skill: `clad-sync-design` | 3 | Full file | Sync design reference (see .agents/skills/ directory) |
+| `../../../../methodology/architecture/SYNCHRONIZATIONS.md` | 3 | Full file | Sync semantics |
+| `../../../../methodology/architecture/SYNC_PATTERNS.md` | 3 | §"Internal flow data" through §"Why the distinction matters" | The four legal `where` patterns (A/B/C/D) |
+| `../../../../methodology/implementation/RULES.md` | 3 | §"R3. Syncs are declarative, not imperative" | Hard rule R3 |
+| `../../../../templates/sync.md` | 3 | Full file | Output template |
 
 ## Process
 

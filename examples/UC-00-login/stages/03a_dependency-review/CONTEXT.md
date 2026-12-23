@@ -40,20 +40,20 @@ If a card needs an action that doesn't exist yet, you are mid-violation
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| `../03_syncs/output/` | 4 | Every `then` invocation and every `where` clause to be tabulated |
-| `../../../../features/_system/shared-triggers.md` | 4 | Cross-UC shared-trigger view (advisory) — triggers other use cases already fire |
-| `../01b_chain-table/output/` | 4 | The flows the syncs implement |
-| `../01_usecase/output/usecase.md` | 4 | Scenario names for the concept coverage matrix |
-| `../01a_responsibility-map/output/responsibility-map.md` | 4 | The set of concepts to produce a card for |
-| `../02_concepts/output/concept-bindings.md` | 4 | Which canonical concepts this feature uses |
-| `../../../../features/_system/concepts/` | 4 | Action and field names to cite (canonical specs) |
-| `../02_concepts/output/<Name>.concept.md` | 4 | NEW/EXTEND proposals (not yet promoted) |
-| Skill: `clad-dependency-review` | 3 | Coordination review reference (see skills/ directory) |
-| `../../../../methodology/architecture/SYNC_PATTERNS.md` | 3 | The four patterns (A/B/C/D) and the rule that D is the only legal cross-concept read |
-| `../../../../templates/dependency-review-card.md` | 3 | Per-concept card template |
-| `../../../../templates/pattern-d-summary.md` | 3 | Cross-flow Pattern D summary template |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../03_syncs/output/` | 4 | Full file | Every `then` invocation and every `where` clause to be tabulated |
+| `../../../../features/_system/shared-triggers.md` | 4 | Full file | Cross-UC shared-trigger view (advisory) — triggers other use cases already fire |
+| `../01b_chain-table/output/` | 4 | Full file | The flows the syncs implement |
+| `../01_usecase/output/usecase.md` | 4 | Full file | Scenario names for the concept coverage matrix |
+| `../01a_responsibility-map/output/responsibility-map.md` | 4 | Full file | The set of concepts to produce a card for |
+| `../02_concepts/output/concept-bindings.md` | 4 | Full file | Which canonical concepts this feature uses |
+| `../../../../features/_system/concepts/` | 4 | Full file | Action and field names to cite (canonical specs) |
+| `../02_concepts/output/<Name>.concept.md` | 4 | Full file | NEW/EXTEND proposals (not yet promoted) |
+| Skill: `clad-dependency-review` | 3 | Full file | Coordination review reference (see .agents/skills/ directory) |
+| `../../../../methodology/architecture/SYNC_PATTERNS.md` | 3 | §"Internal flow data" through §"Why the distinction matters" | The four patterns (A/B/C/D) and the rule that D is the only legal cross-concept read |
+| `../../../../templates/dependency-review-card.md` | 3 | Full file | Per-concept card template |
+| `../../../../templates/pattern-d-summary.md` | 3 | Full file | Cross-flow Pattern D summary template |
 
 ## Process
 

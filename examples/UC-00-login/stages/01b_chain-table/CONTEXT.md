@@ -25,13 +25,13 @@ trigger, the concept set is wrong — go back to 01a, do not invent.
 
 ## Inputs
 
-| Path | Layer | Why |
-|---|---|---|
-| `../01_usecase/output/usecase.md` | 4 | Scenarios to choreograph |
-| `../01a_responsibility-map/output/responsibility-map.md` | 4 | Available concepts and their actions |
-| Skill: `clad-chain-table` | 3 | Chain table reference (see skills/ directory) |
-| `../../../../methodology/architecture/SYNCHRONIZATIONS.md` | 3 | What syncs are (so the chain table can be lifted into them later) |
-| `../../../../templates/chain-table.md` | 3 | Output template |
+| Path | Layer | Section/Scope | Why |
+|---|---|---|---|
+| `../01_usecase/output/usecase.md` | 4 | Full file | Scenarios to choreograph |
+| `../01a_responsibility-map/output/responsibility-map.md` | 4 | Full file | Available concepts and their actions |
+| Skill: `clad-chain-table` | 3 | Full file | Chain table reference (see .agents/skills/ directory) |
+| `../../../../methodology/architecture/SYNCHRONIZATIONS.md` | 3 | Full file | What syncs are (so the chain table can be lifted into them later) |
+| `../../../../templates/chain-table.md` | 3 | Full file | Output template |
 
 ## Process
 
