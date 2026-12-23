@@ -37,4 +37,4 @@
 - **Last gate passed:** worked example shipped (`examples/UC-00-login` Stage 05)
 - **Next stage:** start `UC-01-<slug>` Stage 00 (actor/goal)
 - **Blockers:** none
-- **Last updated:** 2026-12-20 — quality-gate fixes for multi-scenario Stage 03 derivation and optional entity reference schemes; next stage remains start `UC-01-<slug>` Stage 00.
+- **Last updated:** 2026-12-23 — adopted ICM section-scoped Inputs and canonical `.agents/skills/` layout with skill-format validation; next stage remains start `UC-01-<slug>` Stage 00.

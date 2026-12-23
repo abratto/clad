@@ -12,6 +12,14 @@ file `methodology/` is the source of truth for what each version contains.
 
 ## [Unreleased]
 
+## [0.40.0] — 2026-12-23
+
+**Minor: optional section-scoped stage inputs and canonical Agent Skills
+layout. Stage `CONTEXT.md` `Inputs` tables can route to named sections of long
+reference files while preserving the closed-input contract; skills move to
+`.agents/skills/` for cross-client discovery and are validated by quality-gate
+tests; ICM citation links are updated.**
+
 ### Changed
 
 - Stage `CONTEXT.md` `Inputs` tables add an optional `Section/Scope` column (default `Full file`) so long reference files can be loaded by section while preserving the closed-input contract.
